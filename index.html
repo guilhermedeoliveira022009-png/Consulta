@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAZEN SEARCH - PREMIUM</title>
+    <style>
+        :root { --red: #ff0000; --dark-bg: #030303; --panel-bg: rgba(15, 15, 15, 0.95); }
+        body, html { margin: 0; padding: 0; background: var(--dark-bg); color: white; font-family: 'Courier New', Courier, monospace; height: 100vh; overflow: hidden; }
+
+        /* Efeito de Scanner de Fundo */
+        .scanline { width: 100%; height: 2px; background: rgba(255, 0, 0, 0.2); position: absolute; z-index: 5; animation: scan 3s linear infinite; }
+        @keyframes scan { from { top: 0; } to { top: 100%; } }
+
+        /* Menu de Suporte */
+        .menu-btn { position: fixed; top: 20px; left: 20px; z-index: 100; cursor: pointer; display: flex; flex-direction: column; gap: 5px; }
+        .bar { width: 30px; height: 3px; background: var(--red); box-shadow: 0 0 10px var(--red); }
+        .sidebar { position: fixed; left: -300px; top: 0; width: 280px; height: 100%; background: #0a0a0a; border-right: 1px solid var(--red); transition: 0.5s; z-index: 99; padding-top: 80px; }
+        .sidebar.active { left: 0; }
+        .sidebar a { padding: 20px; color: white; text-decoration: none; display: block; border-bottom: 1px solid #1a1a1a; font-size: 13px; }
+        .sidebar a:hover { color: var(--red); background: #111; }
+
+        /* Centralização */
+        .wrapper { display: flex; justify-content: center; align-items: center; height: 100%; position: relative; z-index: 10; }
+        .card { background: var(--panel-bg); border: 1px solid var(--red); padding: 40px; border-radius: 5px; width: 380px; text-align: center; box-shadow: 0 0 40px rgba(255, 0, 0, 0.2); }
+        
+        h1 { color: var(--red); text-transform: uppercase; letter-spacing: 5px; font-size: 22px; margin-bottom: 30px; text-shadow: 0 0 15px var(--red); }
+        input { width: 90%; padding: 15px; margin-bottom: 15px; background: #000; border: 1px solid #333; color: var(--red); border-radius: 3px; outline: none; text-align: center; font-weight: bold; }
+        input:focus { border-color: var(--red); box-shadow: 0 0 10px var(--red); }
+        
+        button { width: 100%; padding: 15px; background: var(--red); color: white; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        button:hover { background: #900; letter-spacing: 2px; box-shadow: 0 0 20px var(--red); }
+
+        .hidden { display: none; }
+        .result-box { margin-top: 20px; padding: 15px; border: 1px dashed var(--red); font-size: 12px; text-align: left; max-height: 200px; overflow-y: auto; }
+        .rg-fake { width: 100%; height: 120px; background: #222; border: 1px solid #444; display: flex; align-items: center; justify-content: center; margin-top: 10px; color: #666; font-size: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <div class="menu-btn" onclick="toggleSidebar()">
+        <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="#">SISTEMA: ONLINE</a>
+        <a href="mailto:suporthazen1@gmail.com">SUPORTE: suporthazen1@gmail.com</a>
+        <a href="#" onclick="location.reload()">LOGOUT</a>
+    </div>
+
+    <div class="wrapper">
+        <!-- TELA DE LOGIN -->
+        <div id="login-screen" class="card">
+            <h1>HAZEN ACCESS</h1>
+            <input type="text" id="user" placeholder="USUÁRIO">
+            <input type="password" id="pass" placeholder="SENHA">
+            <button onclick="auth()">ENTRAR NO SISTEMA</button>
+        </div>
+
+        <!-- PAINEL DE BUSCA -->
+        <div id="search-screen" class="card hidden">
+            <h1>DATABASE SEARCH</h1>
+            <input type="text" id="phone" placeholder="DIGITE O TELEFONE (DDD)">
+            <button onclick="searchData()">PUXAR DADOS</button>
+            
+            <div id="loading" class="hidden" style="margin-top:10px; color:var(--red);">LOCALIZANDO PROTOCOLOS...</div>
+
+            <div id="results" class="result-box hidden">
+                <p><strong>NOME:</strong> <span id="res-nome">---</span></p>
+                <p><strong>STATUS:</strong> ATIVO</p>
+                <p><strong>LOCAL:</strong> BRASIL</p>
+                <strong>FOTO RG:</strong>
+                <div class="rg-fake">FOTO DO DOCUMENTO PROTEGIDA</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function auth() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+            
+            // Suas credenciais
+            if(u === "hazendvxz" && p === "22018801") {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('search-screen').classList.remove('hidden');
+            } else {
+                alert("ACESSO NEGADO: USUÁRIO OU SENHA INCORRETOS.");
+            }
+        }
+
+        function searchData() {
+            const phone = document.getElementById('phone').value;
+            if(!phone) return alert("INSIRA UM NÚMERO!");
+
+            const load = document.getElementById('loading');
+            const res = document.getElementById('results');
+            
+            load.classList.remove('hidden');
+            res.classList.add('hidden');
+
+            // Simulação de busca
+            setTimeout(() => {
+                load.classList.add('hidden');
+                res.classList.remove('hidden');
+                document.getElementById('res-nome').innerText = "USUÁRIO ENCONTRADO - PROTOCOLO #" + Math.floor(Math.random() * 9999);
+                alert("DADOS PUXADOS COM SUCESSO!");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
